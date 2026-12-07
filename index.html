@@ -1,9 +1,154 @@
-pesonamedia/
-│
-├── index.html          ← Halaman katalog utama
-│
-├── gmp/
-│   └── index.html      ← Media GMP
-│
-└── jam/
-    └── index.html      ← Media Jam
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesona Media - Perpustakaan Media Pembelajaran</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: #24364b;
+}
+header {
+  background: #123b67;
+  color: white;
+  padding: 35px 7%;
+}
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+header p {
+  color: #dce8f5;
+  margin-bottom: 0;
+}
+main {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 22px;
+}
+.intro h2 { color: #123b67; }
+.intro p { color: #66778a; }
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5dfeb;
+  border-radius: 8px;
+  margin: 18px 0 25px;
+  font-size: 15px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border: 1px solid #e2e9f1;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px #123b6718;
+}
+.cover {
+  height: 135px;
+  background: #dce9f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+}
+.content { padding: 20px; }
+.content h3 {
+  margin: 0 0 9px;
+  color: #123b67;
+}
+.content p {
+  color: #68798b;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 44px;
+}
+.btn {
+  display: inline-block;
+  background: #174f83;
+  color: white;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.btn:hover { background: #0d3155; }
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #123b67;
+  color: white;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PESONA MEDIA</h1>
+  <p>Perpustakaan Media Pembelajaran Interaktif</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>Jelajahi Media Pembelajaran</h2>
+    <p>Pilih media pembelajaran interaktif yang ingin kamu gunakan.</p>
+  </section>
+
+  <input class="search" type="text"
+    placeholder="Cari media pembelajaran..."
+    oninput="cariMedia(this.value)">
+
+  <section class="grid" id="daftarMedia">
+
+    <article class="card" data-name="gmp good manufacturing practices">
+      <div class="cover">🏭</div>
+      <div class="content">
+        <h3>Good Manufacturing Practices</h3>
+        <p>Media pembelajaran tentang penerapan GMP dalam industri pengolahan pangan.</p>
+        <a class="btn" href="./gmp/">Buka Media</a>
+      </div>
+    </article>
+
+    <article class="card" data-name="jam media jam">
+      <div class="cover">🕒</div>
+      <div class="content">
+        <h3>Media Jam</h3>
+        <p>Media interaktif jam untuk mendukung kegiatan pembelajaran.</p>
+        <a class="btn" href="./jam/">Buka Media</a>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  PESONA MEDIA | Media Pembelajaran Digital
+</footer>
+
+<script>
+function cariMedia(kata) {
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.display =
+      card.dataset.name.includes(kata.toLowerCase())
+      ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
