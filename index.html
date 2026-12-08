@@ -58,13 +58,21 @@ main {
   transform: translateY(-4px);
   box-shadow: 0 8px 22px #123b6718;
 }
-.cover {
-  height: 135px;
+..cover {
+  height: 200px;
   background: #dce9f7;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 45px;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 .content { padding: 20px; }
 .content h3 {
