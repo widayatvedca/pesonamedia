@@ -4,36 +4,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Pesona Media - Perpustakaan Media Pembelajaran</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f3f6fa;
   color: #24364b;
 }
+
+/* HEADER */
 header {
   background: #123b67;
   color: white;
   padding: 35px 7%;
 }
+
 header h1 {
   margin: 0;
   font-size: 32px;
   letter-spacing: 1px;
 }
+
 header p {
   color: #dce8f5;
   margin-bottom: 0;
 }
+
+/* MAIN */
 main {
   max-width: 1100px;
   margin: 35px auto;
   padding: 0 22px;
 }
-.intro h2 { color: #123b67; }
-.intro p { color: #66778a; }
+
+.intro h2 {
+  color: #123b67;
+}
+
+.intro p {
+  color: #66778a;
+}
+
+/* SEARCH */
 .search {
   width: 100%;
   padding: 14px;
@@ -42,11 +61,15 @@ main {
   margin: 18px 0 25px;
   font-size: 15px;
 }
+
+/* GRID */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 22px;
 }
+
+/* CARD */
 .card {
   background: white;
   border: 1px solid #e2e9f1;
@@ -54,37 +77,51 @@ main {
   overflow: hidden;
   transition: .2s;
 }
+
 .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 22px #123b6718;
 }
-..cover {
+
+/* AREA COVER / IKON */
+.cover {
+  width: 100%;
   height: 200px;
   background: #dce9f7;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  font-size: 55px;
 }
 
+/* GAMBAR GMP */
 .cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
 }
-.content { padding: 20px; }
+
+/* KONTEN KARTU */
+.content {
+  padding: 20px;
+}
+
 .content h3 {
   margin: 0 0 9px;
   color: #123b67;
 }
+
 .content p {
   color: #68798b;
   font-size: 14px;
   line-height: 1.6;
   min-height: 44px;
 }
+
+/* TOMBOL */
 .btn {
   display: inline-block;
   background: #174f83;
@@ -93,8 +130,14 @@ main {
   padding: 11px 18px;
   border-radius: 6px;
   font-size: 14px;
+  transition: .2s;
 }
-.btn:hover { background: #0d3155; }
+
+.btn:hover {
+  background: #0d3155;
+}
+
+/* FOOTER */
 footer {
   text-align: center;
   padding: 25px;
@@ -102,84 +145,109 @@ footer {
   color: white;
   font-size: 13px;
 }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 26px;
+  }
+
+  .cover {
+    height: 180px;
+  }
+}
 </style>
 </head>
+
 <body>
 
+<!-- HEADER -->
 <header>
   <h1>PESONA MEDIA</h1>
   <p>Perpustakaan Media Pembelajaran Interaktif</p>
 </header>
 
 <main>
+
+  <!-- INTRO -->
   <section class="intro">
     <h2>Jelajahi Media Pembelajaran</h2>
     <p>Pilih media pembelajaran interaktif yang ingin kamu gunakan.</p>
   </section>
 
-  <input class="search" type="text"
+  <!-- SEARCH -->
+  <input
+    class="search"
+    type="text"
     placeholder="Cari media pembelajaran..."
-    oninput="cariMedia(this.value)">
+    oninput="cariMedia(this.value)"
+  >
 
+  <!-- DAFTAR MEDIA -->
   <section class="grid" id="daftarMedia">
 
-    
+    <!-- MEDIA GMP -->
+    <article class="card" data-name="gmp good manufacturing practices">
 
-<!-- MEDIA GMP -->
-<article class="card" data-name="gmp good manufacturing practices">
+      <div class="cover">
+        <img
+          src="./assets/icons/icongmp.webp"
+          alt="GMP Food Factory"
+        >
+      </div>
 
-  <div class="cover">
-    <img
-      src="./assets/icons/icongmp.webp"
-      alt="GMP Food Factory"
-    >
-  </div>
+      <div class="content">
+        <h3>Good Manufacturing Practices</h3>
+        <p>Media pembelajaran tentang penerapan GMP dalam industri pengolahan pangan.</p>
+        <a class="btn" href="./gmp/">Buka Media</a>
+      </div>
 
-  <div class="content">
-    <h3>Good Manufacturing Practices</h3>
-    <p>Media pembelajaran tentang penerapan GMP dalam industri pengolahan pangan.</p>
-    <a class="btn" href="./gmp/">Buka Media</a>
-  </div>
-
-</article>
-
+    </article>
 
     <!-- MEDIA JAM -->
     <article class="card" data-name="jam media jam">
+
       <div class="cover">🕒</div>
+
       <div class="content">
         <h3>Media Jam</h3>
         <p>Media interaktif jam untuk mendukung kegiatan pembelajaran.</p>
         <a class="btn" href="./jam/">Buka Media</a>
       </div>
+
     </article>
- 
 
+    <!-- MEDIA KERIPIK BUAH -->
+    <article class="card" data-name="keripik buah keripik pengolahan buah">
 
-<!-- MEDIA KERIPIK BUAH -->
-<article class="card" data-name="keripik buah keripik pengolahan buah">
-    <div class="cover">🍟</div>
-    <div class="content">
+      <div class="cover">🍟</div>
+
+      <div class="content">
         <h3>Keripik Buah</h3>
         <p>Media pembelajaran interaktif tentang teknologi pengolahan keripik buah.</p>
         <a class="btn" href="./Keripik%20Buah/index.html">Buka Media</a>
-    </div>
-</article>
+      </div>
 
+    </article>
 
   </section>
 </main>
 
+<!-- FOOTER -->
 <footer>
   PESONA MEDIA | Media Pembelajaran Digital
 </footer>
 
+<!-- SEARCH FUNCTION -->
 <script>
 function cariMedia(kata) {
+  const pencarian = kata.toLowerCase().trim();
+
   document.querySelectorAll(".card").forEach(card => {
+    const nama = card.dataset.name.toLowerCase();
+
     card.style.display =
-      card.dataset.name.includes(kata.toLowerCase())
-      ? "block" : "none";
+      nama.includes(pencarian) ? "" : "none";
   });
 }
 </script>
